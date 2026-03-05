@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worled Time</title>
+<link rel="shortcut icon" href="C:\Users\40151013\Downloads\clock.png" type="image/x-icon">
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1d2671,#c33764);
+color:white;
+transition:0.5s;
+overflow:hidden;
+}
+
+/* DARK MODE */
+
+body.dark{
+background:linear-gradient(135deg,#000428,#004e92);
+color:#fff;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+text-align:center;
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.1);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+transform-style:preserve-3d;
+animation:float 6s ease-in-out infinite;
+}
+
+/* 3D FLOAT ANIMATION */
+
+@keyframes float{
+0%{transform:translateY(0px) rotateX(0deg);}
+50%{transform:translateY(-15px) rotateX(5deg);}
+100%{transform:translateY(0px) rotateX(0deg);}
+}
+
+/* CLOCK STYLE */
+
+.clock{
+font-size:70px;
+letter-spacing:3px;
+margin:20px 0;
+font-weight:bold;
+animation:pulse 2s infinite;
+}
+
+/* 2D PULSE */
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.location{
+font-size:20px;
+margin-bottom:20px;
+opacity:0.8;
+}
+
+/* BUTTONS */
+
+.controls{
+margin-top:20px;
+}
+
+button{
+margin:5px;
+padding:10px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:14px;
+transition:0.3s;
+background:#ffffff;
+color:#333;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+body.dark button{
+background:#222;
+color:white;
+}
+
+/* DARK MODE TOGGLE */
+
+.toggle{
+margin-top:20px;
+padding:10px 20px;
+background:#ff9800;
+color:white;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>World Clock</h1>
+
+<div class="location" id="location">Egypt Time</div>
+
+<div class="clock" id="clock">
+00:00:00 AM
+</div>
+
+<div class="controls">
+
+<button onclick="setZone('Africa/Cairo','Egypt Time')">Egypt</button>
+
+<button onclick="setZone('Europe/London','London Time')">London</button>
+
+<button onclick="setZone('America/New_York','New York Time')">New York</button>
+
+<button onclick="setZone('Europe/Paris','Paris Time')">Paris</button>
+
+</div>
+
+<button class="toggle" onclick="toggleMode()">Toggle Dark / Light</button>
+
+</div>
+
+<script>
+
+let timezone = "Africa/Cairo";
+
+function updateClock(){
+
+let now = new Date();
+
+let options = {
+timeZone: timezone,
+hour: '2-digit',
+minute:'2-digit',
+second:'2-digit',
+hour12:true
+};
+
+let time = new Intl.DateTimeFormat('en-US',options).format(now);
+
+document.getElementById("clock").innerText = time;
+
+}
+
+setInterval(updateClock,1000);
+
+function setZone(zone,name){
+timezone = zone;
+document.getElementById("location").innerText = name;
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+}
+
+updateClock();
+
+</script>
+
+</body>
+</html>
